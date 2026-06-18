@@ -28,13 +28,11 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.provider.MediaStore.Audio.AlbumColumns;
 import android.provider.MediaStore.Audio.AudioColumns;
 import android.service.media.MediaBrowserService.Result;
 import android.util.Log;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -45,22 +43,22 @@ import java.util.Set;
 public class DataModel {
     private static final String TAG = "LMBDataModel";
 
-    private static final Uri[] ALL_AUDIO_URI = new Uri[] {
+    private static final Uri[] ALL_AUDIO_URI = {
             MediaStore.Audio.Media.INTERNAL_CONTENT_URI,
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
     };
 
-    private static final Uri[] ALBUMS_URI = new Uri[] {
+    private static final Uri[] ALBUMS_URI = {
             MediaStore.Audio.Albums.INTERNAL_CONTENT_URI,
             MediaStore.Audio.Albums.EXTERNAL_CONTENT_URI
     };
 
-    private static final Uri[] ARTISTS_URI = new Uri[] {
+    private static final Uri[] ARTISTS_URI = {
             MediaStore.Audio.Artists.INTERNAL_CONTENT_URI,
             MediaStore.Audio.Artists.EXTERNAL_CONTENT_URI
     };
 
-    private static final Uri[] GENRES_URI = new Uri[] {
+    private static final Uri[] GENRES_URI = {
         MediaStore.Audio.Genres.INTERNAL_CONTENT_URI,
         MediaStore.Audio.Genres.EXTERNAL_CONTENT_URI
     };
@@ -78,14 +76,13 @@ public class DataModel {
 
     public static final String PATH_KEY = "PATH";
 
-    private Context mContext;
+
     private ContentResolver mResolver;
     private AsyncTask mPendingTask;
 
     private List<QueueItem> mQueue = new ArrayList<>();
 
     public DataModel(Context context) {
-        mContext = context;
         mResolver = context.getContentResolver();
     }
 
@@ -150,9 +147,10 @@ public class DataModel {
         Cursor cursor = null;
         MediaMetadata.Builder metadata = new MediaMetadata.Builder();
         try {
+            String[] selectionArgs = new String[]{ key };
             for (Uri uri : ALL_AUDIO_URI) {
                 cursor = mResolver.query(uri, null, AudioColumns.TITLE_KEY + " = ?",
-                        new String[]{ key }, null);
+                        selectionArgs, null);
                 if (cursor != null) {
                     int title = cursor.getColumnIndex(AudioColumns.TITLE);
                     int artist = cursor.getColumnIndex(AudioColumns.ARTIST);
