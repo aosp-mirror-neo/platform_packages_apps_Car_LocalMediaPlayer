@@ -26,6 +26,8 @@ java_library {
         type: "nano",
         local_include_dirs: ["proto"],
     },
+    sdk_version: "current",
+    product_specific: true,
 }
 
 // Actual Package
@@ -34,9 +36,9 @@ android_app {
     name: "LocalMediaPlayer",
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
-    platform_apis: true,
+    sdk_version: "system_current",
+    product_specific: true,
     certificate: "platform",
-    privileged: true,
     min_sdk_version: "26",
     target_sdk_version: "current",
     static_libs: [
